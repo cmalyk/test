@@ -37,6 +37,7 @@ library(pastecs)
 library(ggpubr); theme_set(theme_bw())
 library(DHARMa)
 library(ggeffects) # needed for predict_response
+library(ggfortify)
 
 # import data:
 howell <- read.csv("../../data/processed/Howell.csv", stringsAsFactors = T) #-> converts "chr" to "factor" directly
@@ -86,4 +87,23 @@ ggplot(howell_filtered, aes(Height)) +
   labs(x = "Height (cm)")
 ```
 
-We see that after excluding children, the heights look normally distributed (see @fig-filtered-heights-histogram). Since the outcome is continuous, we can fit a linear model.
+We see that after excluding children, the heights look normally distributed (see @fig-filtered-heights-histogram). Since the outcome is continuous, we can use linear models to model the data.
+
+## fit candidate models & select preferred one
+
+```{r}
+#| label: candidate_models
+#| echo: false
+
+mod.00<- lm(Height ~ 1, howell_filtered)
+mod.01<- lm(Height~ Age, howell_filtered)
+```
+
+Next, we need to check the model assumptions using autoplot():
+
+```{r}
+autoplot(mod.00)
+autoplot(mod.01)
+```
+
+mod.00 doesn't fulfill the model assumptions, since there are too many important outliers. Therefore we procede with mod.01.
