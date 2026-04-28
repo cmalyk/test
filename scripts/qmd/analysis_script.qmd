@@ -6,7 +6,7 @@ toc: true # prints table of contents
 abstract-title: "Research question:"
 abstract: "Does the height of adults decrease with increasing age?"
 format:
-  html:
+  pdf:
     embed-resources: true # prevents the creation of a new folder in addition to the html file
     number-sections: true
     code-fold: show
@@ -93,7 +93,7 @@ We see that after excluding children, the heights look normally distributed (see
 
 ```{r}
 #| label: candidate_models
-#| echo: false
+#| echo: true
 
 mod.00<- lm(Height ~ 1, howell_filtered)
 mod.01<- lm(Height~ Age, howell_filtered)
@@ -129,4 +129,15 @@ According to the summary table, height decreases by `r round(summary(mod.01)$coe
 #| include: false
 
 version<- sessionInfo()
+```
+
+### Test figure
+
+```{r}
+#|label: fig-soup
+#|fig-cap: "A photo of soup."
+#|out-width: "16cm"
+
+knitr::include_graphics("../../data/raw/Spicy-Soup.png")
+
 ```
