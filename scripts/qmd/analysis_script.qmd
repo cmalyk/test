@@ -121,3 +121,12 @@ summary(mod.01)
 ## interpret and report findings
 
 According to the summary table, height decreases by `r round(summary(mod.01)$coefficients[2,1],2)` units with every unit increase in age, however the result isn't significant (P = `r round(summary(mod.01)$coefficients[2,4],3)`). Therefore, we accept the null hypothesis that height doesn't decrease with increasing age in the population sampled.
+
+## store session information
+
+```{r}
+#| label: session-info
+#| include: false
+
+version<- sessionInfo()
+```
