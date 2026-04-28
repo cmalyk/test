@@ -4,7 +4,7 @@ author: "Clint Malyk"
 date: today
 toc: true # prints table of contents
 abstract-title: "Research question:"
-abstract: "Do spiciness and serving temperature of soup affect the immune response of hospital patients?"
+abstract: "Does the height of adults decrease with increasing age?"
 format:
   html:
     embed-resources: true # prevents the creation of a new folder in addition to the html file
@@ -41,3 +41,49 @@ library(ggeffects) # needed for predict_response
 # import data:
 howell <- read.csv("../../data/processed/Howell.csv", stringsAsFactors = T) #-> converts "chr" to "factor" directly
 ```
+
+## explore the data
+
+### numerically
+
+```{r}
+#| label: tbl-descriptive-statistics
+#| tbl-cap: "Descriptive statistics of the howell data."
+#| echo: false
+
+knitr::kable(round(stat.desc(howell, norm= T), 3)) # stat.desc creates descriptive stats 
+```
+
+In @tbl-descriptive-statistics we see that the P-value of the Shapiro-Wilk test for the outcome variable is \< 0.05, indicating that the outcome variable isn't normally distributed. To look at this graphically, we plot a histogram of the outcome variable.
+
+### graphically
+
+```{r}
+#| label: fig-heights-histogram
+#| fig-cap: "Distribution of heights of the people sampled."
+#| echo: false
+
+ggplot(howell, aes(Height)) +
+  geom_histogram(bins = 10) +
+  labs(x = "Height (cm)")
+```
+
+In @fig-heights-histogram we see, that there are lots of height values under \< 150 cm. Since we want to assess the decrease in height in aging adults, we need to exclude children from the data.
+
+```{r}
+howell_filtered <- filter(howell, Age > 17)
+```
+
+Now, lets look at the histogram again:
+
+```{r}
+#| label: fig-filtered-heights-histogram
+#| fig-cap: "Distribution of heights of adults sampled."
+#| echo: false
+
+ggplot(howell_filtered, aes(Height)) +
+  geom_histogram(bins = 10) +
+  labs(x = "Height (cm)")
+```
+
+We see that after excluding children, the heights look normally distributed (see @fig-filtered-heights-histogram). Since the outcome is continuous, we can fit a linear model.
