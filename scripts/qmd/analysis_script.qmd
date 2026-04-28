@@ -1,0 +1,43 @@
+---
+title: "analysis_script"
+author: "Clint Malyk"
+date: today
+toc: true # prints table of contents
+abstract-title: "Research question:"
+abstract: "Do spiciness and serving temperature of soup affect the immune response of hospital patients?"
+format:
+  html:
+    embed-resources: true # prevents the creation of a new folder in addition to the html file
+    number-sections: true
+    code-fold: show
+editor: visual
+editor_options:
+  chunk_output_type: console
+execute:
+  warning: false
+  message: false
+---
+
+## Prepare the session, import & wrangle the data
+
+```{r}
+#| label: load-and-import
+#| echo: false
+
+# empty working environment:
+rm(list= ls())
+
+# load Packages:
+library(ggplot2)
+library(GGally)
+library(car)
+library(performance)
+library(tidyverse)
+library(pastecs)
+library(ggpubr); theme_set(theme_bw())
+library(DHARMa)
+library(ggeffects) # needed for predict_response
+
+# import data:
+howell <- read.csv("../../data/processed/Howell.csv", stringsAsFactors = T) #-> converts "chr" to "factor" directly
+```
